@@ -1,0 +1,13 @@
+VALIDACION INDEPENDIENTE DE SQLITE - DATOS SINTETICOS DE LA SOLUCION
+Fuentes: CSV=5 / BD=3 / API=3 | Opiniones unicas=11
+1ra carga: insertadas=11, actualizadas=0, sin_cambios=0, total=11
+2da carga: insertadas=0, actualizadas=0, sin_cambios=11, total=11
+Cambio de nota: insertadas=0, actualizadas=1, sin_cambios=10, total=11
+Integridad: duplicados=0, violaciones_FK=0, FK_invalida_rechazada=True
+Tablas:
+  DimProducto: 3
+  DimCliente: 11
+  DimFecha: 11
+  DimFuente: 3
+  DimSentimiento: 3
+  FactOpinion: 11

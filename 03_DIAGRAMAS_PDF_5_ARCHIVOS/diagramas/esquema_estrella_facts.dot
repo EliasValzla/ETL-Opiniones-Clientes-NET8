@@ -1,0 +1,19 @@
+digraph star {
+ graph [bgcolor="transparent", rankdir=TB, splines=ortho, nodesep=0.55, ranksep=0.65, pad="0.28"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, penwidth=1.1, color="#C4D2DF", fillcolor="#EDF5FA", fontcolor="#17324D", margin="0.25,0.15"];
+ edge [color="#6B91AA", penwidth=1.35, arrowsize=0.7, arrowhead=none];
+ producto[label="DimProducto\nProductoKey (PK)\nProductoId (UNIQUE)"];
+ cliente[label="DimCliente\nClienteKey (PK)\nClienteId (UNIQUE)"];
+ fecha[label="DimFecha\nFechaKey (PK)\nFecha, Anio, Mes ..."];
+ fuente[label="DimFuente\nFuenteKey (PK)\nCodigo (UNIQUE)"];
+ sentimiento[label="DimSentimiento\nSentimientoKey (PK)\nCodigo (UNIQUE)"];
+ fact [label="FactOpinion\nOpinionKey (PK)\nFuenteKey + IdOrigen (UNIQUE)\n5 claves foraneas (FK)\nCalificacion, EsSatisfecho\nCantidadOpiniones = 1", fontname="DejaVu Sans", fontsize=13, fillcolor="#DDF3E8", color="#55A98B", penwidth=1.6];
+ {rank=same; producto; cliente;}
+ {rank=same; fuente; sentimiento;}
+ producto -> fact;
+ cliente -> fact;
+ fact -> fecha [dir=back];
+ fact -> fuente [dir=back];
+ fact -> sentimiento [dir=back];
+ {rank=same; fecha;}
+}

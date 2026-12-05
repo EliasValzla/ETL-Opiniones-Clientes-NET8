@@ -1,0 +1,13 @@
+digraph flow {
+ graph [bgcolor="transparent", rankdir=LR, splines=ortho, nodesep=0.4, ranksep=0.5, pad="0.20"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#BDD0DF", fillcolor="#EAF2F8", fontcolor="#16334B", margin="0.20,0.15"];
+ edge [color="#4A7898", penwidth=1.4, arrowsize=0.7];
+ src[label="3 fuentes\nCSV / BD / API"];
+ stage[label="Staging\n11 opiniones JSONL"];
+ dim[label="Dimensiones\n5 tablas, 31 filas"];
+ valid[label="Validar\ny normalizar"];
+ lookup[label="Resolver\n5 claves FK"];
+ write[label="Carga incremental\nINSERT / UPDATE / OMITIR",fillcolor="#DDF3E8",color="#5FB394"];
+ facts[label="FactOpinion\n11 filas únicas",fillcolor="#DDF3E8",color="#5FB394"];
+ src -> stage -> dim -> valid -> lookup -> write -> facts;
+}
