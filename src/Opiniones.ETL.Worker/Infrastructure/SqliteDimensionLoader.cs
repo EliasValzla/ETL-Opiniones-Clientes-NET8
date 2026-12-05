@@ -11,7 +11,7 @@ namespace Opiniones.ETL.Worker.Infrastructure;
 /// <summary>
 /// Carga solo las dimensiones del almacén analítico a partir de los JSONL
 /// producidos EN ESTA ejecución. Mantiene una transacción por corrida.
-/// No crea la tabla de hechos ni simula su carga.
+/// La tabla de hechos se carga despues, mediante SqliteFactLoader.
 /// </summary>
 public sealed class SqliteDimensionLoader : IDimensionLoader
 {
@@ -104,7 +104,8 @@ public sealed class SqliteDimensionLoader : IDimensionLoader
         if (string.IsNullOrWhiteSpace(opinion.Fuente) ||
             string.IsNullOrWhiteSpace(opinion.IdOrigen) ||
             string.IsNullOrWhiteSpace(opinion.ProductoId) ||
-            string.IsNullOrWhiteSpace(opinion.ClienteId))
+            string.IsNullOrWhiteSpace(opinion.ClienteId) ||
+            string.IsNullOrWhiteSpace(opinion.Comentario))
             throw new InvalidDataException("No se puede cargar una dimensión con identificadores vacíos.");
         if (opinion.FechaUtc == default)
             throw new InvalidDataException("Fecha vacía en una opinión.");

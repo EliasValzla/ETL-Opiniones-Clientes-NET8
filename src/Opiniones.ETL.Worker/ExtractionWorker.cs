@@ -11,19 +11,22 @@ public sealed class ExtractionWorker : BackgroundService
     private readonly IEnumerable<IExtractor> _extractores;
     private readonly IStagingWriter _staging;
     private readonly IDimensionLoader _dimensionLoader;
+    private readonly IFactLoader _factLoader;
     private readonly WarehouseOptions _warehouseOptions;
     private readonly DatabaseDemoInitializer _demo;
     private readonly IHostApplicationLifetime _lifetime;
     private readonly ILogger<ExtractionWorker> _logger;
 
     public ExtractionWorker(IEnumerable<IExtractor> extractores, IStagingWriter staging,
-        IDimensionLoader dimensionLoader, IOptions<WarehouseOptions> warehouseOptions,
+        IDimensionLoader dimensionLoader, IFactLoader factLoader,
+        IOptions<WarehouseOptions> warehouseOptions,
         DatabaseDemoInitializer demo, IHostApplicationLifetime lifetime,
         ILogger<ExtractionWorker> logger)
     {
         _extractores = extractores;
         _staging = staging;
         _dimensionLoader = dimensionLoader;
+        _factLoader = factLoader;
         _warehouseOptions = warehouseOptions.Value;
         _demo = demo;
         _lifetime = lifetime;
@@ -63,6 +66,21 @@ public sealed class ExtractionWorker : BackgroundService
                     resumen.Productos, resumen.Clientes, resumen.Fechas,
                     resumen.Fuentes, resumen.Sentimientos);
                 _logger.LogInformation("DATA WAREHOUSE: {Ruta}", resumen.RutaBaseDatos);
+
+                if (_warehouseOptions.LoadFacts)
+                {
+                    var relojFacts = Stopwatch.StartNew();
+                    var facts = await _factLoader.CargarAsync(
+                        resultados.Select(x => x.Ruta).ToArray(), stoppingToken);
+                    _logger.LogInformation(
+                        "FACTS CARGADOS: {Leidas} leidas | {Unicas} unicas | {Insertadas} insertadas | " +
+                        "{Actualizadas} actualizadas | {SinCambios} sin cambios | " +
+                        "{Duplicadas} duplicadas en lote | {Total} total | {Tiempo} ms.",
+                        facts.OpinionesLeidas, facts.OpinionesUnicas, facts.Insertadas,
+                        facts.Actualizadas, facts.SinCambios, facts.DuplicadasEnLote,
+                        facts.TotalHechos, relojFacts.ElapsedMilliseconds);
+                    _logger.LogInformation("TABLA DE HECHOS: {Ruta}", facts.RutaBaseDatos);
+                }
             }
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -72,7 +90,7 @@ public sealed class ExtractionWorker : BackgroundService
         catch (Exception ex)
         {
             Environment.ExitCode = 1;
-            _logger.LogError(ex, "Error en extracción o carga de dimensiones. No se reporta éxito.");
+            _logger.LogError(ex, "Error en extracción o carga de dimensiones/hechos. No se reporta éxito.");
         }
         finally
         {

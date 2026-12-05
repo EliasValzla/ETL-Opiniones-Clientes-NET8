@@ -16,5 +16,7 @@
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Sql/01_dimensiones_sqlite.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Sql/02_verificacion.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Sql/03_fact_opinion_sqlite.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Sql/04_verificacion_facts.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

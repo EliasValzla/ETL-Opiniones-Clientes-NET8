@@ -1,6 +1,6 @@
 -- Dimensiones del Data Warehouse del Sistema de Analisis de Opiniones.
 -- Esquema SQLite de demostracion; idempotente gracias a claves UNIQUE.
--- La tabla de hechos NO forma parte de esta entrega.
+-- La tabla FactOpinion se crea aparte en 03_fact_opinion_sqlite.sql.
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS DimProducto (

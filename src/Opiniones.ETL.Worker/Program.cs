@@ -28,6 +28,7 @@ builder.Services.AddSingleton<IExtractor, DatabaseExtractor>();
 builder.Services.AddSingleton<IExtractor, ApiExtractor>();
 builder.Services.AddSingleton<IStagingWriter, JsonlStagingWriter>();
 builder.Services.AddSingleton<IDimensionLoader, SqliteDimensionLoader>();
+builder.Services.AddSingleton<IFactLoader, SqliteFactLoader>();
 builder.Services.AddSingleton<DatabaseDemoInitializer>();
 builder.Services.AddHostedService<ExtractionWorker>();
 
